@@ -28,6 +28,21 @@ class TestBasicStructures(unittest.TestCase):
         self.assertEqual(a[1], 1)
         self.assertEqual(len(str(a)), 6)
 
+    def test_bitset_bit_count(self):
+        a = BitSet(5)
+        self.assertEqual(a.bit_count(), 0)
+        a[1] = 1
+        a[4] = 1
+        self.assertEqual(a.bit_count(), 2)
+        a[1] = 0
+        self.assertEqual(a.bit_count(), 1)
+        self.assertEqual((a << 1).bit_count(), 0)
+        self.assertEqual(BitSet(5, value=255).bit_count(), 5)
+        b = BitSet(3, negative_index=True)
+        b[-3] = 1
+        b[2] = 1
+        self.assertEqual(b.bit_count(), 2)
+
     def test_deque(self):
         q = Deque(capacity=2)
         q.append(2)
