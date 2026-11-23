@@ -1,9 +1,7 @@
 # https://atcoder.jp/contests/abc137/tasks/abc137_e
-
 from collections import deque
-from sys import maxsize
 
-INF = maxsize
+INF = 1 << 62
 
 
 def check_reachable(n, to, ot):

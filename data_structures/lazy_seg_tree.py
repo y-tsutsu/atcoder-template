@@ -157,8 +157,7 @@ class LazySegTree():
 
 def example_raq_min():
     '''区間加算・区間最小値取得'''
-    from sys import maxsize
-    INF = maxsize
+    INF = 1 << 62
     def op(x, y): return min(x, y)
     def e(): return INF
     def mapping(f, x): return f + x
@@ -178,8 +177,7 @@ def example_raq_min():
 
 def example_raq_max():
     '''区間加算・区間最大値取得'''
-    from sys import maxsize
-    INF = maxsize
+    INF = 1 << 62
     def op(x, y): return max(x, y)
     def e(): return -INF
     def mapping(f, x): return f + x
@@ -218,8 +216,7 @@ def example_raq_sum():
 
 def example_ruq_min():
     '''区間変更・区間最小値取得'''
-    from sys import maxsize
-    INF = maxsize
+    INF = 1 << 62
     ID = INF
     def op(x, y): return min(x, y)
     def e(): return INF
@@ -240,8 +237,7 @@ def example_ruq_min():
 
 def example_ruq_max():
     '''区間変更・区間最大値取得'''
-    from sys import maxsize
-    INF = maxsize
+    INF = 1 << 62
     ID = INF
     def op(x, y): return max(x, y)
     def e(): return -INF
@@ -262,8 +258,7 @@ def example_ruq_max():
 
 def example_ruq_sum():
     '''区間変更・区間和取得'''
-    from sys import maxsize
-    INF = maxsize
+    INF = 1 << 62
     ID = INF
     def op(x, y): return x[0] + y[0], x[1] + y[1]
     def e(): return (0, 0)

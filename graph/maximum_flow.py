@@ -1,5 +1,4 @@
 from collections import deque
-from sys import maxsize
 
 
 def bootstrap(func=None, stack=[]):
@@ -56,7 +55,7 @@ class Dinic:
     def flow(self, s, t):
         assert s != t
         flow = 0
-        INF = maxsize
+        INF = 1 << 62
         while self._bfs(s, t):
             *it, = map(iter, self._to)
             f = INF

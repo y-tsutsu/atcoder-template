@@ -1,5 +1,4 @@
 from collections import deque
-from sys import maxsize
 
 
 def bootstrap(func=None, stack=[]):
@@ -22,7 +21,7 @@ class HopcroftKarp:
 
     def _bfs(self):
         dq = deque()
-        INF = maxsize
+        INF = 1 << 62
 
         for i in range(self._nl):
             if self._matchl[i] == -1:
@@ -52,7 +51,7 @@ class HopcroftKarp:
                 self._matchl[v] = w
                 self._matchr[w] = v
                 yield True
-        INF = maxsize
+        INF = 1 << 62
         self._dist[v] = INF
         yield False
 

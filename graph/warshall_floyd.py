@@ -1,6 +1,4 @@
-from sys import maxsize
-
-INF = maxsize // 4
+INF = 1 << 62
 
 
 def warshall_floyd(n, d):

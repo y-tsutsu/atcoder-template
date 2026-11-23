@@ -1,6 +1,5 @@
 import random
 import unittest
-from sys import maxsize
 
 from data_structures.seg_tree import SegTree
 from geometry import manhattan_dist
@@ -9,7 +8,7 @@ from geometry.manhattan_dist import rotate_45_deg
 
 
 def naive_nearest(points):
-    return [min((abs(x - u) + abs(y - v) for j, (u, v) in enumerate(points) if i != j), default=maxsize)
+    return [min((abs(x - u) + abs(y - v) for j, (u, v) in enumerate(points) if i != j), default=1 << 62)
             for i, (x, y) in enumerate(points)]
 
 

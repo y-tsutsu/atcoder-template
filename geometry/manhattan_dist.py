@@ -1,6 +1,3 @@
-from sys import maxsize
-
-
 class SegTree:
     pass
 
@@ -8,7 +5,7 @@ class SegTree:
 def manhattan_mst(n, xs, ys):
     '''各座標から他座標のうちマンハッタン距離の最小値を算出'''
     assert n == len(xs) == len(ys)
-    INF = maxsize
+    INF = 1 << 62
     ret = [INF for _ in range(n)]
 
     xy = [(x, y, i) for i, (x, y) in enumerate(zip(xs, ys))]

@@ -1,9 +1,6 @@
-from sys import maxsize
-
-
 def tsp(n, cost, s=0):
     '''巡回セールスマン問題'''
-    INF = maxsize
+    INF = 1 << 62
     dp = [[INF for _ in range(n)] for _ in range(1 << n)]
     dp[0][s] = 0
     for b in range(1 << n):
