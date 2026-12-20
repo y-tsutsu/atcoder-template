@@ -1,4 +1,5 @@
 from functools import total_ordering
+from fractions import Fraction
 from math import cos, gcd, sin
 
 
@@ -82,6 +83,11 @@ class Line:
         '''点(x, y)との距離を返す'''
         u = abs(self.a * x + self.b * y - self.c)
         return u / (self.a ** 2 + self.b ** 2) ** 0.5
+
+    def distance_squared(self, x, y):
+        '''整数座標の点(x, y)との距離の2乗をFractionで返す'''
+        u = self.a * x + self.b * y - self.c
+        return Fraction(u * u, self.a ** 2 + self.b ** 2)
 
     def projection(self, x, y):
         '''点(x, y)から直線へ下ろした垂線の足を返す'''
@@ -169,6 +175,23 @@ def calc_distance(px, py, ax, ay, bx, by):
             return abs(px - ax)
         else:
             return line.distance(px, py)
+
+
+def calc_distance_squared(px, py, ax, ay, bx, by):
+    '''整数座標の点Pと線分ABとの距離の2乗をFractionで返す'''
+    if ax == bx and ay == by:
+        return Fraction((px - ax) ** 2 + (py - ay) ** 2)
+    ap = Vec(px - ax, py - ay)
+    ab = Vec(bx - ax, by - ay)
+    bp = Vec(px - bx, py - by)
+    ba = Vec(ax - bx, ay - by)
+    if ap.dot(ab) < 0:
+        return Fraction(ap.dot(ap))
+    elif bp.dot(ba) < 0:
+        return Fraction(bp.dot(bp))
+    else:
+        # 外積の絶対値は「線分ABの長さ × 直線ABまでの距離」．
+        return Fraction(ap.cross(ab) ** 2, ab.dot(ab))
 
 
 def calc_intersection_point(px, py, ax, ay, bx, by):
