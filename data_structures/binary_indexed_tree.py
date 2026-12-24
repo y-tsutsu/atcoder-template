@@ -44,10 +44,6 @@ class BITAddRange:
         return self._bit.sum(0, p + 1)
 
 
-def bisect_ng_ok(s, e, is_ok):
-    pass
-
-
 class BITSortedMultiset:
     def __init__(self, max_):
         self._max = max_
@@ -68,14 +64,20 @@ class BITSortedMultiset:
         return self._bit.get(x) != 0
 
     def __getitem__(self, i):
-        def f(i):
-            def _f(x):
-                tot = self._bit.sum(0, x + 1)
-                return tot >= i + 1
-            return _f
-        if self._size <= i:
+        if i < 0:
+            i += self._size
+        if not 0 <= i < self._size:
             return None
-        return bisect_ng_ok(0, self._max, f(i))
+        p = 0
+        step = 1 << (self._bit._n.bit_length() - 1)
+        d = self._bit._d
+        while step:
+            q = p + step
+            if q <= self._bit._n and d[q - 1] <= i:
+                i -= d[q - 1]
+                p = q
+            step >>= 1
+        return p
 
     def add(self, x):
         assert 0 <= x <= self._max
@@ -88,3 +90,36 @@ class BITSortedMultiset:
             return
         self._bit.add(x, -1)
         self._size -= 1
+
+    def pop(self, i=-1):
+        if i < 0:
+            i += self._size
+        if not 0 <= i < self._size:
+            raise IndexError
+        x = self[i]
+        self.discard(x)
+        return x
+
+    def index(self, x):
+        if x <= 0:
+            return 0
+        if x > self._max:
+            return self._size
+        return self._bit.sum(0, x)
+
+    def index_right(self, x):
+        if x < 0:
+            return 0
+        if x >= self._max:
+            return self._size
+        return self._bit.sum(0, x + 1)
+
+    def max(self):
+        if self._size == 0:
+            raise IndexError
+        return self[self._size - 1]
+
+    def min(self):
+        if self._size == 0:
+            raise IndexError
+        return self[0]
